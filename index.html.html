@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numchok Dangto | Cloud Solution Portfolio</title>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --secondary: #06b6d4;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg: #f8fafc;
+      --card: rgba(255, 255, 255, 0.82);
+      --border: rgba(148, 163, 184, 0.25);
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px);
+      background-size: 54px 54px;
+      animation: gridMove 22s linear infinite;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(37,99,235,0.18), transparent 32%),
+        radial-gradient(circle at 85% 30%, rgba(6,182,212,0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(147,197,253,0.2), transparent 36%);
+      animation: glowMove 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes gridMove {
+      from { background-position: 0 0; }
+      to { background-position: 54px 54px; }
+    }
+
+    @keyframes glowMove {
+      from { transform: scale(1); opacity: 0.9; }
+      to { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes softSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .orb {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      z-index: -1;
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb.one {
+      background: #93c5fd;
+      top: 120px;
+      left: -80px;
+    }
+
+    .orb.two {
+      background: #67e8f9;
+      right: -90px;
+      top: 420px;
+      animation-delay: 2s;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      font-size: 20px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .menu a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+    }
+
+    .menu a:hover::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 54px;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .hero-copy {
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .label {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(219,234,254,0.9);
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -2.5px;
+      margin-bottom: 22px;
+    }
+
+    .blue {
+      color: var(--primary);
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 18px 35px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-4px);
+      background: #1d4ed8;
+      box-shadow: 0 24px 44px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn.ghost {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn.ghost:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .quick-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.25s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-3px);
+      color: var(--primary);
+      border-color: var(--primary-soft);
+      background: white;
+    }
+
+    .photo-wrap {
+      position: relative;
+      animation: fadeUp 1s ease both, float 5s ease-in-out infinite;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      right: -70px;
+      top: -70px;
+      background: linear-gradient(135deg, #60a5fa, #22d3ee);
+      opacity: 0.4;
+      animation: softSpin 16s linear infinite;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 26px;
+      display: block;
+      filter: saturate(1.02);
+      transition: transform 0.45s ease;
+    }
+
+    .photo-card:hover .profile-img {
+      transform: scale(1.035);
+    }
+
+    .mini-card {
+      position: absolute;
+      left: -24px;
+      bottom: 34px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-width: 250px;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mini-card span {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 70px 0;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-size: 38px;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 14px 42px rgba(15, 23, 42, 0.04);
+      transition: all 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,0.92);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+      transition: all 0.28s ease;
+    }
+
+    .card:hover .icon {
+      transform: rotate(-6deg) scale(1.1);
+      background: var(--primary);
+      color: white;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      transition: all 0.28s ease;
+    }
+
+    .job:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow);
+      background: white;
+    }
+
+    .job-meta {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .job h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .company {
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 13px;
+      transition: all 0.22s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-4px);
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(219,234,254,0.82));
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 38px 24px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .job, .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .profile-img {
+        height: 380px;
+      }
+
+      .mini-card {
+        position: static;
+        margin-top: 16px;
+        max-width: none;
+      }
+
+      .photo-wrap {
+        animation: fadeUp 1s ease both;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Numchok Dangto</a>
+      <div class="menu">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero" id="profile">
+      <div class="hero-copy">
+        <div class="label">Cloud Solution • Azure • Presales • Technology</div>
+        <h1>Clean technology portfolio for <span class="blue">cloud solutions.</span></h1>
+        <p>
+          I am Numchok Dangto, a Cloud and Solution Sales professional based in Bangkok.
+          My work connects customer business needs with practical cloud, infrastructure,
+          security, backup and disaster recovery solutions.
+        </p>
+
+        <div class="cta">
+          <a href="#experience" class="btn primary">View Experience</a>
+          <a href="mailto:numchokwork@gmail.com" class="btn ghost">Contact Me</a>
+        </div>
+
+        <div class="quick-info">
+          <span class="pill">Birthday: 18 July 1998</span>
+          <span class="pill">Age: 27</span>
+          <span class="pill">Bangkok, Thailand</span>
+          <span class="pill">numchokwork@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <div class="photo-card">
+          <img
+            class="profile-img"
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200"
+            alt="Modern technology workspace"
+          />
+        </div>
+        <div class="mini-card">
+          <strong>Current Role</strong>
+          <span>Solution Sales Specialist at Noventiq Thailand</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>Professional Focus</h2>
+        <p>
+          A clean overview of my core professional strengths across cloud consulting,
+          architecture, presales and customer-facing solution design.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">☁️</div>
+          <h3>Cloud Solutions</h3>
+          <p>Microsoft Azure, hybrid cloud, cloud migration, governance, monitoring and cost optimization.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛡️</div>
+          <h3>Security & DR</h3>
+          <p>Backup, disaster recovery, security architecture, compliance and business continuity planning.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤝</div>
+          <h3>Sales Engineering</h3>
+          <p>Bridging sales and engineering through proposals, diagrams, POC validation and customer workshops.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <h2>Work Experience</h2>
+        <p>Professional journey across solution sales, cloud consulting, solution architecture and presales engineering.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="job">
+          <div class="job-meta">Present</div>
+          <div>
+            <h3>Solution Sales Specialist</h3>
+            <div class="company">Noventiq (Thailand) Co., Ltd.</div>
+            <p>Driving cloud, Azure and technology solution opportunities while aligning customer requirements with practical solution outcomes.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">1 Year 8 Months</div>
+          <div>
+            <h3>Technical Specialist</h3>
+            <div class="company">SiS Distribution (Thailand) PCL</div>
+            <p>Worked with FlexCloud, Kubernetes, Microsoft Azure, VMware, Windows Server, Linux Server, backup, DR planning and cloud cost optimization.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">1 Year 5 Months</div>
+          <div>
+            <h3>Solution Architect</h3>
+            <div class="company">Finema Company Limited</div>
+            <p>Designed hardware and security architectures for enterprise and government environments, produced TOR and compliance documents, and performed POC validation.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">2 Years</div>
+          <div>
+            <h3>Senior Presales Engineer</h3>
+            <div class="company">Internet Thailand Public Company Limited</div>
+            <p>Prepared BOM, compliance documents, proposals and TOR while supporting POC activities to increase customer confidence.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-meta">Teaching</div>
+          <div>
+            <h3>Student Teacher</h3>
+            <div class="company">Bodindecha (Sing Singhaseni) School</div>
+            <p>Taught Python programming and Arduino robotic coding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Education</h2>
+        <p>Academic background in telecommunication, science and technology.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🎓</div>
+          <h3>King Mongkut's Institute of Technology Ladkrabang</h3>
+          <p>Industrial Education and Technology, Major in Telecommunication. Second Class Honors.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📘</div>
+          <h3>Bodindecha (Sing Singhaseni) School</h3>
+          <p>Science – Mathematics Program.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏅</div>
+          <h3>Certification</h3>
+          <p>Microsoft Azure Fundamentals (AZ-900).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <h2>Technical Skills</h2>
+        <p>Technology areas and tools used across cloud, infrastructure and solution design work.</p>
+      </div>
+
+      <div class="skills">
+        <span class="skill">Microsoft Azure</span>
+        <span class="skill">Kubernetes</span>
+        <span class="skill">VMware</span>
+        <span class="skill">Cloud Architecture</span>
+        <span class="skill">Hybrid Cloud</span>
+        <span class="skill">Networking</span>
+        <span class="skill">Security</span>
+        <span class="skill">Backup & DR</span>
+        <span class="skill">Azure Backup</span>
+        <span class="skill">Azure Site Recovery</span>
+        <span class="skill">Azure Monitor</span>
+        <span class="skill">Windows Server</span>
+        <span class="skill">Linux Server</span>
+        <span class="skill">Wasabi S3</span>
+        <span class="skill">Solution Diagramming</span>
+        <span class="skill">Technical Presales</span>
+        <span class="skill">POC Validation</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <div>
+          <h2>Let’s build practical technology solutions.</h2>
+          <p>
+            Open to cloud solution discussions, architecture planning, presales support,
+            customer workshops and technology project collaboration.
+          </p>
+        </div>
+        <a href="mailto:numchokwork@gmail.com" class="btn primary">numchokwork@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Designed as a clean light technology portfolio • HTML + CSS animation
+  </footer>
+</body>
+</html>
